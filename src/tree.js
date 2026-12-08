@@ -36,8 +36,19 @@ const TEDGES = [
 ];
 const TBRANCH = { syl: 'old', cpc: 'cls', fol: 'cls', ql: 'ncl', mso: 'cmp', tm: 'cmp', lam: 'cmp', pa: 'fnd', zfc: 'fnd', k: 'mod', t: 'mod', s4: 'mod', s5: 'mod', epi: 'mod', tmp: 'mod', vc: 'mod', ipc: 'ncl', k3: 'ncl', fuzzy: 'ncl', nm: 'ncl' };
 const TBR_NAME = [['old', 'Term logic'], ['cls', 'Classical logic'], ['mod', 'Modal logics'], ['ncl', 'Non-classical logics'], ['fnd', 'Arithmetic and sets'], ['cmp', 'Computation']];
+/* when each logic took the shape it has in the box */
+const TYR = { syl: 'c. 350 BCE', cpc: 'c. 300 BCE', ql: '1936', fol: '1879', mso: '1960', tm: '1936', pa: '1889', zfc: '1908', k: '1918', vc: '1968', tmp: '1957', t: '1937', s4: '1932', s5: '1932', epi: '1962', ipc: '1930', lam: '1969', k3: '1920', fuzzy: '1965', nm: '1980' };
 /* which box each topic belongs to */
-const SC_NODE = { timeline: 'syl', llull: 'syl', square: 'syl', syllogism: 'syl', truthtable: 'cpc', syntax: 'cpc', circuits: 'cpc', sat: 'cpc', algebras: 'cpc', natded: 'cpc', sequent: 'cpc', curry: 'lam', structures: 'fol', ef: 'fol', nonstandard: 'pa', kripke: 'k', modalcube: 's5', muddy: 'epi', temporal: 'tmp', manyvalued: 'k3', intuitionistic: 'ipc', quantum: 'ql', turing: 'tm', automata: 'mso', diagonal: 'tm', hierarchy: 'zfc', countable: 'zfc', ordinals: 'zfc', godel: 'pa', liar: 'k3', sorites: 'fuzzy', conditionals: 'vc', argumentation: 'nm' };
+const SC_NODE = { square: 'syl', syllogism: 'syl', truthtable: 'cpc', syntax: 'cpc', circuits: 'cpc', sat: 'cpc', algebras: 'cpc', natded: 'cpc', sequent: 'cpc', curry: 'lam', structures: 'fol', ef: 'fol', nonstandard: 'pa', kripke: 'k', modalcube: 's5', muddy: 'epi', temporal: 'tmp', manyvalued: 'k3', intuitionistic: 'ipc', quantum: 'ql', turing: 'tm', automata: 'mso', diagonal: 'tm', hierarchy: 'zfc', countable: 'zfc', ordinals: 'zfc', godel: 'pa', liar: 'k3', sorites: 'fuzzy', conditionals: 'vc', argumentation: 'nm' };
+/* the history of each box: a milestone goes to the box of its topic, except where another box tells its story better */
+const TOPIC_NODE = { llull: 'syl', lambda: 'lam', kmap: 'cpc' };
+const MS_NODE = { abel: 'cpc', frege1: 'fol', peirce1: 'fol', russ2: 'fol', lowen: 'fol', skol: 'fol', hilb2: 'fol', arob: 'fol', jrob: 'fol', prolog: 'fol', church: 'tm', cantor1: 'zfc', gentz2: 'pa', goodst: 'pa', parisH: 'pa', kirby: 'pa', lewis1: 'k', montague: 'k', vwright: 't', feys: 't', godel4: 's4', mckt: 's4', lewis2: 's5', carnap: 's5', zadeh: 'fuzzy', luktar: 'fuzzy', hajek: 'fuzzy' };
+const nodeOf = (m) => MS_NODE[m.id] || SC_NODE[m.topic] || TOPIC_NODE[m.topic] || 'syl';
+const THIST = {};
+for (const m of HIST) (THIST[nodeOf(m)] = THIST[nodeOf(m)] || []).push(m);
+/* a short name for "after …" links: the surname, or the whole group when several people share the work */
+const whoS = (w) => (/&|,| and /.test(w) ? w : /\(([^)]+)\)/.test(w) ? /\(([^)]+)\)/.exec(w)[1] : w.split(' ').pop());
+let TSEL = null, TSEL_SC = null;
 function ancestors(id) { const out = new Set([id]); let grow = true; while (grow) { grow = false; for (const [a, b] of TEDGES) if (out.has(b) && !out.has(a)) { out.add(a); grow = true; } } return out; }
 function openTopic(sc, cs) {
   const c = cs && CASES.find((x) => x.id === cs);
@@ -83,7 +94,7 @@ const tcell = (v) => (v === 'y' ? '<td class="y">✓</td>' : v === 'n' ? '<td cl
 
 function buildTree() {
   const W = 138, H = 42;
-  let s = `<svg viewBox="0 4 1366 530" role="img" aria-label="Family tree of logics"><defs><marker id="tah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" class="tah"/></marker><marker id="taha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" class="tah anc"/></marker></defs>`;
+  let s = `<svg viewBox="0 -2 1366 536" role="img" aria-label="Family tree of logics"><defs><marker id="tah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" class="tah"/></marker><marker id="taha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" class="tah anc"/></marker></defs>`;
   /* connectors first: down from the parent, along a shared rail, down into the child, with rounded corners */
   const draw = (dashed) => TEDGES.forEach(([a, b, lab, d], i) => {
     if (!!d !== dashed) return;
@@ -92,12 +103,22 @@ function buildTree() {
     s += `<path class="te${d ? ' d' : ''}" data-e="${i}" d="${path}" marker-end="url(#tah)"><title>${esc(A.n + ' → ' + B.n + ': ' + lab)}</title></path>`;
   });
   draw(true); draw(false);
-  for (const n of TNODES) s += `<g class="tn br-${TBRANCH[n.id]}" data-n="${n.id}" tabindex="0" role="button" aria-label="${esc(n.n + ': ' + n.s)}"><title>${esc(n.n + ': ' + n.add)}</title><rect class="bx" x="${n.x - W / 2}" y="${n.y - H / 2}" width="${W}" height="${H}" rx="6"/><rect class="st" x="${n.x - W / 2 + 1}" y="${n.y - H / 2 + 1}" width="${W - 2}" height="4" rx="2"/><text class="t" x="${n.x}" y="${n.y - 1}">${esc(n.n)}</text><text class="s" x="${n.x}" y="${n.y + 14}">${esc(n.s)}</text></g>`;
+  for (const n of TNODES) s += `<g class="tn br-${TBRANCH[n.id]}" data-n="${n.id}" tabindex="0" role="button" aria-label="${esc(n.n + ', ' + TYR[n.id] + ': ' + n.s + '. Show its history')}"><title>${esc(`${n.n} (${TYR[n.id]}): ${n.add}\nClick for its history (${(THIST[n.id] || []).length} milestones); double-click to open the topic.`)}</title><text class="yr" x="${n.x + W / 2 - 1}" y="${n.y - H / 2 - 5}">${esc(TYR[n.id])}</text><rect class="bx" x="${n.x - W / 2}" y="${n.y - H / 2}" width="${W}" height="${H}" rx="6"/><rect class="st" x="${n.x - W / 2 + 1}" y="${n.y - H / 2 + 1}" width="${W - 2}" height="4" rx="2"/><text class="t" x="${n.x}" y="${n.y - 1}">${esc(n.n)}</text><text class="s" x="${n.x}" y="${n.y + 14}">${esc(n.s)}</text></g>`;
   s += '</svg>';
   $('treeBox').innerHTML = s;
-  $('treeLeg').innerHTML = TBR_NAME.map(([k, l]) => `<span><i class="tsw br-${k}"></i>${l}</span>`).join('') + '<span><svg width="34" height="12"><line x1="1" y1="6" x2="27" y2="6" class="te"/><path d="M26 2L33 6L26 10z" class="tah"/></svg>adds (+) or drops (−) one ingredient, named in grey in the box</span><span><svg width="34" height="12"><line x1="1" y1="6" x2="27" y2="6" class="te d"/><path d="M26 2L33 6L26 10z" class="tah"/></svg>is contained in</span><span><svg width="34" height="12"><line x1="1" y1="6" x2="27" y2="6" class="te anc"/><path d="M26 2L33 6L26 10z" class="tah anc"/></svg>the logic on screen and what it inherits</span>';
-  $('treeBox').onclick = (e) => { const g = e.target.closest('.tn'); if (!g) return; const n = TN[g.dataset.n]; if (n) openTopic(n.sc, n.cs); };
-  $('treeBox').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.tn'); if (g) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } } };
+  $('treeLeg').innerHTML = TBR_NAME.map(([k, l]) => `<span><i class="tsw br-${k}"></i>${l}</span>`).join('') + '<span><svg width="34" height="12"><line x1="1" y1="6" x2="27" y2="6" class="te"/><path d="M26 2L33 6L26 10z" class="tah"/></svg>adds (+) or drops (−) one ingredient, named in grey in the box</span><span><svg width="34" height="12"><line x1="1" y1="6" x2="27" y2="6" class="te d"/><path d="M26 2L33 6L26 10z" class="tah"/></svg>is contained in</span><span><svg width="34" height="12"><line x1="1" y1="6" x2="27" y2="6" class="te anc"/><path d="M26 2L33 6L26 10z" class="tah anc"/></svg>the logic on screen and what it inherits</span><span><b class="tyk">1879</b>when the logic took this shape</span>';
+  /* a click shows the history of a box; a double-click opens its topic */
+  $('treeBox').onclick = (e) => { const g = e.target.closest('.tn'); if (g && TN[g.dataset.n]) selectNode(g.dataset.n); };
+  $('treeBox').ondblclick = (e) => { const g = e.target.closest('.tn'); const n = g && TN[g.dataset.n]; if (n) openTopic(n.sc, n.cs); };
+  $('treeBox').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.tn'); if (g) { e.preventDefault(); selectNode(g.dataset.n); } } };
+  $('treeInfo').onclick = (e) => {
+    const b = e.target.closest('[data-sc]'); if (b) { openTopic(b.dataset.sc, b.dataset.cs || undefined); return; }
+    const a = e.target.closest('[data-m]'); const m = a && HM[a.dataset.m]; if (!m) return;
+    selectNode(nodeOf(m));
+    const li = document.getElementById('hm-' + m.id);
+    if (li) { li.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); li.classList.add('flash'); setTimeout(() => li.classList.remove('flash'), 1600); }
+  };
+  $('treeInfo').onkeydown = (e) => { if (e.key === 'Enter' && e.target.matches('a[data-m], a[data-sc]')) { e.preventDefault(); e.target.click(); } };
   $('pmx').innerHTML = '<tr><th>Logic</th><th>Decidable</th><th>Complete proof system</th><th>p ∨ ¬p valid</th><th>Explosion: p, ¬p ⊢ q</th><th>Monotonic</th><th>Complexity</th><th style="text-align:left">Note</th></tr>' + PMX.map((r) => `<tr data-sc="${r[1]}" data-cs="${r[2]}" tabindex="0"><td>${esc(r[0])}</td>${r.slice(3, 8).map(tcell).join('')}<td>${esc(r[8])}</td><td class="note">${esc(r[9])}</td></tr>`).join('');
   $('thx').innerHTML = '<tr><th>Theory</th><th>Complete</th><th>Decidable</th><th style="text-align:left">Note</th></tr>' + THX.map((r) => `<tr${r[1] ? ` data-sc="${r[1]}" tabindex="0"` : ''}><td>${esc(r[0])}</td>${tcell(r[2])}${tcell(r[3])}<td class="note">${esc(r[4])}</td></tr>`).join('');
   for (const id of ['pmx', 'thx']) {
@@ -108,10 +129,29 @@ function buildTree() {
 function markTree() {
   if (!$('treeBox').firstChild || !CUR.sc) return;
   const node = SC_NODE[CUR.sc.id] || 'cpc', anc = ancestors(node);
+  /* a new topic brings the history of its own box; changing settings keeps the box the reader picked */
+  if (TSEL_SC !== CUR.sc.id) { TSEL = node; TSEL_SC = CUR.sc.id; }
   $('treeBox').querySelectorAll('.tn').forEach((g) => { g.classList.toggle('on', g.dataset.n === node); g.classList.toggle('anc', anc.has(g.dataset.n) && g.dataset.n !== node); });
   TEDGES.forEach(([a, b], i) => { const on = anc.has(a) && anc.has(b); const p = $('treeBox').querySelector(`[data-e="${i}"]`); if (p) { p.classList.toggle('anc', on); p.setAttribute('marker-end', on ? 'url(#taha)' : 'url(#tah)'); } });
-  const n = TN[node], chain = TNODES.filter((x) => anc.has(x.id) && x.id !== node).map((x) => x.n);
-  const here = Object.keys(SC_NODE).filter((k) => SC_NODE[k] === node && SCN[k]).map((k) => esc(SCN[k].name));
-  $('treeInfo').innerHTML = `<div class="lc"><h3>You are here: ${esc(n.n)}</h3><p>${esc(n.add)}</p>${chain.length ? `<p>It builds on: ${chain.map(esc).join(' · ')}.</p>` : ''}</div><div class="lc"><h3>What it gains, what it loses</h3><p>${esc(n.not)}</p><p class="hint">Topics in this box: ${here.join(' · ') || '–'}</p></div>`;
+  treeInfo();
   for (const id of ['pmx', 'thx']) $(id).querySelectorAll('tr[data-sc]').forEach((tr) => tr.classList.toggle('on', tr.dataset.sc === CUR.sc.id));
+}
+function selectNode(id) { TSEL = id; treeInfo(); }
+/* the panel under the tree: the selected box, what it gains and loses, and its history */
+function treeInfo() {
+  const cur = SC_NODE[CUR.sc.id] || 'cpc', id = TN[TSEL] ? TSEL : cur, n = TN[id], anc = ancestors(id);
+  $('treeBox').querySelectorAll('.tn').forEach((g) => g.classList.toggle('sel', g.dataset.n === id && id !== cur));
+  const chain = TNODES.filter((x) => anc.has(x.id) && x.id !== id).map((x) => x.n);
+  const tops = Object.keys(SC_NODE).filter((k) => SC_NODE[k] === id && SCN[k]);
+  const hs = THIST[id] || [];
+  const item = (m) => {
+    const after = m.infl.map((k) => HM[k]).filter(Boolean).map((p) => `<a data-m="${p.id}" tabindex="0" title="${esc(p.who + ', ' + p.work)}">${esc(whoS(p.who))} ${yrS(p.y)}</a>`);
+    const top = m.topic && SCN[m.topic] ? `<a data-sc="${m.topic}" tabindex="0">${esc(SCN[m.topic].name)}</a>` : '';
+    const foot = [after.length ? 'After ' + after.join(', ') : '', top ? 'Topic: ' + top : ''].filter(Boolean).join(' · ');
+    return `<li id="hm-${m.id}" class="m${m.imp}"><span class="y">${yrS(m.y)}</span><div><span class="w">${esc(m.who)}</span>, <span class="k">${esc(m.work)}</span> <span class="trad"><i style="background:${TRD[m.tr].col}"></i>${esc(TRD[m.tr].name)}</span><p>${esc(m.idea)}</p>${foot ? `<p class="af">${foot}</p>` : ''}</div></li>`;
+  };
+  const span = hs.length ? `${hs.length} milestone${hs.length > 1 ? 's' : ''}, ${yrS(hs[0].y)} to ${yrS(hs[hs.length - 1].y)}` : 'no milestones yet';
+  $('treeInfo').innerHTML = `<div class="lc"><h3>${id === cur ? 'You are here: ' : ''}${esc(n.n)} · ${esc(TYR[id])}</h3><p>${esc(n.add)}</p>${chain.length ? `<p>It builds on: ${chain.map(esc).join(' · ')}.</p>` : ''}<div class="tops">${tops.map((k) => `<button class="btn${k === CUR.sc.id ? ' on' : ''}" data-sc="${k}"${k === n.sc && n.cs ? ` data-cs="${n.cs}"` : ''}>${esc(SCN[k].name)}</button>`).join('')}</div></div>`
+    + `<div class="lc"><h3>What it gains, what it loses</h3><p>${esc(n.not)}</p></div>`
+    + `<div class="lc thist"><h3>History of ${esc(n.n)}: ${span}</h3><ol class="hlist">${hs.map(item).join('')}</ol></div>`;
 }

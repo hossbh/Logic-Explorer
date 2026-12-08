@@ -81,7 +81,7 @@ const REFS = [
   ['P. M. Dung, “On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games”. <i>Artificial Intelligence</i> 77 (1995).', [doi('10.1016/0004-3702(94)00041-X')]],
 ];
 function buildLearn() {
-  $('learnLead').innerHTML = 'Logic is the study of what follows from what. The Explorer covers the whole field in ten branches: its history, term and propositional logic, proofs, first-order logic and models, modal and non-classical logics, computability, sets and incompleteness, and philosophical logic. The cards give the essentials; the tables help you choose a logic and type formulas into the topics.';
+  $('learnLead').innerHTML = 'Logic is the study of what follows from what. The Explorer covers the whole field in nine branches: term and propositional logic, proofs, first-order logic and models, modal and non-classical logics, computability, sets and incompleteness, and philosophical logic. The family tree (Fig. 4) tells the history of each logic; the cards give the essentials; the tables help you choose a logic and type formulas into the topics.';
   $('learn').innerHTML = LEARN.map(([h, b]) => `<div class="lc"><h3>${h}</h3>${b}</div>`).join('');
   $('guide').innerHTML = '<tr><th>If you need to…</th><th>Work in</th><th>Why</th></tr>' + GUIDE.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
   $('symtab').innerHTML = '<tr><th>Symbol</th><th>Meaning</th><th>Type it as</th><th>Example</th></tr>' + SYMS.map((r) => `<tr><td class="sym">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');

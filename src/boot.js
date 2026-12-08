@@ -19,7 +19,7 @@ function init() {
     if (adv) { PLAY = false; const sc = CUR.sc; for (let i = 0; i < +adv[1] && !CUR.st.done; i++) { if (sc.anim === 'step') { if (sc.step(CUR.st, CUR.p) === false) CUR.st.done = true; } else if (sc.anim === 'time') { if (sc.tick(CUR.st, CUR.p, 0.05) === false) CUR.st.done = true; } } updPlay(); dirty(true); updFig3(); }
     else if (end) { PLAY = false; updPlay(); setTimeout(runToEnd, 60); }
   }
-  else { const h = loadHash(); if (h) loadScene(h.s, { keep: h.k }); else { const c = CASES.find((x) => x.id === 'tl-all'); if (c) applyCase(c); else loadScene(SCENES[0].id); } }
+  else { const h = loadHash(); if (h) loadScene(h.s, { keep: h.k }); else { const c = CASES.find((x) => x.id === 'sy-barbara'); if (c) applyCase(c); else loadScene(SCENES[0].id); } }
   /* canvas text in the 3-D view uses the web fonts: redraw once they have loaded */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (VW.v3) VW.v3.key = null; CUR.htmlLast = null; dirty(true); });
   requestAnimationFrame(frame);

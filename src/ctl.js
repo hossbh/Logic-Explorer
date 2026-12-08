@@ -15,7 +15,7 @@ const T0 = () => themeCols();
 /* =====================================================================
    Controller: family selector, setup sheet, stage, play loop, figures
    ===================================================================== */
-function defaultState() { return { sid: 'timeline', pp: {}, mem: {}, view: {}, speed: 45 }; }
+function defaultState() { return { sid: 'syllogism', pp: {}, mem: {}, view: {}, speed: 45 }; }
 function buildFamSeg() {
   $('famSeg').innerHTML = FAMS.map((f) => `<button class="seg-b" data-v="${f.id}" title="${esc(f.full + ': ' + f.blurb)}">${esc(f.name)}</button>`).join('');
   $('famSeg').onclick = (e) => { const b = e.target.closest('.seg-b'); if (!b) return; const fid = b.dataset.v; if (CUR.sc && fid === CUR.sc.fam) return; const sid = S.mem[fid] || SCENES.find((s) => s.fam === fid).id; CUR.note = null; $('caseSel').value = ''; loadScene(sid); };

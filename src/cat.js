@@ -2,7 +2,6 @@
    The catalogue: branches of logic (families), topics (scenes) and cases
    ===================================================================== */
 const FAMS = [
-  { id: 'his', name: 'History', full: 'History of logic', blurb: 'Twenty-four centuries of logic in one 3-D landscape, from Aristotle, the Stoics, Nyāya and the Mohists to Gödel, Turing and Kripke, and the combinatorial wheels of Llull and Leibniz.' },
   { id: 'trm', name: 'Term logic', full: 'Aristotelian term logic', blurb: 'Categorical statements and the syllogism: the square, hexagon and cube of opposition, and all 256 moods tested on 3-D Venn diagrams.' },
   { id: 'pro', name: 'Propositional', full: 'Propositional logic', blurb: 'Truth tables and the Boolean cube, formulas as trees (and as Frege and Peirce drew them), logic circuits, Karnaugh maps on a torus, and SAT solving.' },
   { id: 'prf', name: 'Proof theory', full: 'Proof theory', blurb: 'Proofs as objects: Gentzen’s natural deduction and sequent calculus, automatic proof search, classical versus intuitionistic provability, and the Curry–Howard correspondence.' },

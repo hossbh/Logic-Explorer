@@ -30,12 +30,7 @@
 .kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; margin: 0 0 8px; font-size: 12.5px; }
 .kv dt { color: var(--ink-3); }
 .kv dd { margin: 0; color: var(--ink); }
-/* milestone cards (timeline) */
-.mcard { border: 1px solid var(--rule); border-left: 4px solid var(--blue); background: var(--card); padding: 10px 12px 12px; border-radius: 2px; margin-bottom: 10px; }
-.mcard .yr { font-family: var(--f-math); font-size: 26px; line-height: 1; color: var(--ink); }
-.mcard .who { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 4px; }
-.mcard .wk { font-family: var(--f-math); font-style: italic; color: var(--ink-2); margin: 2px 0 6px; }
-.mcard p { margin: 0 0 6px; font-size: 13px; }
+/* tradition chips in the histories of Fig. 4 */
 .trad { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 650; letter-spacing: .04em; color: var(--ink-2); }
 .trad i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .mlist { list-style: none; margin: 0; padding: 0; }
@@ -90,3 +85,25 @@ table.st { border-collapse: collapse; font-size: 12.5px; width: 100%; margin: 2p
 .tn.br-old rect.st, .tsw.br-old { fill: #c9a227; background: #c9a227; }
 .lead2 { margin: 0 0 12px; max-width: 120ch; color: var(--ink-2); font-size: 13.5px; }
 @media (max-width: 640px) { .pane .pb .phtml { padding: 8px; } }
+/* Fig. 4: when each logic took shape, the selected box, and its history */
+.tn text.yr { font: 600 10px var(--f-mono); fill: var(--ink-3); text-anchor: end; letter-spacing: .02em; }
+.tn.on text.yr, .tn.sel text.yr { fill: var(--ink); }
+.tn.sel rect.bx { stroke: var(--hl); stroke-width: 2.6; }
+.tleg .tyk { font: 600 10px var(--f-mono); color: var(--ink-3); margin-right: 2px; }
+.tinfo .thist { grid-column: 1 / -1; }
+.tops { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tops .btn { height: auto; min-height: 28px; padding: 4px 10px; white-space: normal; text-align: left; }
+.hlist { list-style: none; margin: 0; padding: 0; columns: 2 360px; column-gap: 26px; }
+.hlist li { break-inside: avoid; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 7px 4px; border-bottom: 1px solid var(--rule); font-size: 12.5px; transition: background .5s; }
+.hlist li.flash { background: var(--hl-soft); }
+.hlist .y { font-family: var(--f-math); font-weight: 600; font-size: 14px; line-height: 1.3; color: var(--blue); }
+.hlist li.m3 .y { font-size: 15.5px; }
+.hlist .w { font-weight: 650; color: var(--ink); }
+.hlist .k { font-family: var(--f-math); font-style: italic; color: var(--ink-2); }
+.hlist .trad { margin-left: 4px; font-size: 10.5px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+.hlist .trad i { width: 8px; height: 8px; }
+.hlist p { margin: 3px 0 0; color: var(--ink-2); }
+.hlist p.af { font-size: 11.5px; color: var(--ink-3); }
+.hlist a { color: var(--ink-2); text-decoration: underline dotted; text-underline-offset: 2px; cursor: pointer; }
+.hlist a:hover, .hlist a:focus { color: var(--blue); outline: none; }
+@media (max-width: 520px) { .hlist li { grid-template-columns: 58px minmax(0, 1fr); gap: 8px; } }
