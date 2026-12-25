@@ -19,8 +19,8 @@ const COL = { t: '#2f9e57', f: '#d24a3c', u: '#e0a32b', b: '#8b5fc7', blue: '#3d
 const tfCol = (b) => (b === true || b === 1 ? COL.t : b === false || b === 0 ? COL.f : COL.u);
 const pill = (v) => (v === true || v === 1 ? '<span class="pill T">true</span>' : v === false || v === 0 ? '<span class="pill F">false</span>' : v === 'B' ? '<span class="pill B">both</span>' : '<span class="pill U">undefined</span>');
 const fm = (s) => `<span class="fm">${s}</span>`;
-const inkHex = () => (isDark() ? 0xeaf2ff : 0x18211b), ink2Hex = () => (isDark() ? 0xb9cbe8 : 0x445047), ink3Hex = () => (isDark() ? 0x8aa1c6 : 0x66726a);
-const ink2 = () => (isDark() ? '#b9cbe8' : '#445047'), ink3 = () => (isDark() ? '#8aa1c6' : '#66726a'), inkC = () => (isDark() ? '#eaf2ff' : '#18211b');
+const inkHex = () => (isDark() ? 0xeef2f7 : 0x18211b), ink2Hex = () => (isDark() ? 0xc4ccd8 : 0x445047), ink3Hex = () => (isDark() ? 0x9aa5b5 : 0x66726a);
+const ink2 = () => (isDark() ? '#c4ccd8' : '#445047'), ink3 = () => (isDark() ? '#9aa5b5' : '#66726a'), inkC = () => (isDark() ? '#eef2f7' : '#18211b');
 const popc = (m) => { let c = 0; while (m) { c += m & 1; m >>>= 1; } return c; };
 /* a formula parameter: parsed when applied, with a friendly error */
 const fParam = (k, l, def, opts = {}, extra = {}) => Object.assign({ k, l, t: 'text', def, check: (s) => { parseF(s, opts); } }, extra);

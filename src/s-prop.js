@@ -102,7 +102,7 @@ scene({
         for (let r = 0; r < N; r++) {
           const [i, j] = cellOf(r), col = I.tt[r] ? COL.t : COL.f;
           const m = V.surface(g, (a, b) => torP((TAU * a) / K.C, (TAU * b) / K.R), { u: [j + 0.04, j + 0.96], v: [i + 0.04, i + 0.96], nu: 10, nv: 10, color: col, opacity: 0.92, shine: 50 }); m.userData.pick = r;
-          if (p.labels) V.card(g, [rowStr(r, n)], torP((TAU * (j + 0.5)) / K.C, (TAU * (i + 0.5)) / K.R, 0.18), { size: 0.5, math: false, color: dark ? '#eaf2ff' : '#18211b', box: false });
+          if (p.labels) V.card(g, [rowStr(r, n)], torP((TAU * (j + 0.5)) / K.C, (TAU * (i + 0.5)) / K.R, 0.18), { size: 0.5, math: false, color: dark ? '#eef2f7' : '#18211b', box: false });
         }
         const rl = I.at.slice(0, K.nr).join(''), cl = I.at.slice(K.nr).join('');
         for (let j = 0; j < K.C; j++) V.card(g, [`${cl} = ${gray(j).toString(2).padStart(K.nc, '0')}`], torP((TAU * (j + 0.5)) / K.C, Math.PI / 2, 0.5), { size: 0.62, color: ink2(), border: ink3() });
@@ -266,12 +266,12 @@ scene({
     if (p.view === 'peirce') {
       let items; try { items = peirceOf(f); } catch (e) { V.card(g, [e.message], [0, 0, 0.5], { size: 0.8, color: COL.f, border: COL.f }); return; }
       const out = [], R = peirceLayout(items, [0, 0, 0], out, 0);
-      V.disc(g, [0, 0, -0.02], R + 0.45, dark ? 0x173a6a : 0xf6f8f2, { opacity: 0.6 }); V.curve(g, range(129).map((i) => [(R + 0.45) * Math.cos((i / 128) * TAU), (R + 0.45) * Math.sin((i / 128) * TAU), -0.02]), ink3Hex(), { opacity: 0.6 });
+      V.disc(g, [0, 0, -0.02], R + 0.45, dark ? 0x2b3442 : 0xf6f8f2, { opacity: 0.6 }); V.curve(g, range(129).map((i) => [(R + 0.45) * Math.cos((i / 128) * TAU), (R + 0.45) * Math.sin((i / 128) * TAU), -0.02]), ink3Hex(), { opacity: 0.6 });
       V.card(g, ['the sheet of assertion'], [0, -(R + 0.45), 0.05], { size: 0.55, box: false, color: ink3() });
       for (const d of out) {
         if (d.t === 'cut') {
           const neg = d.depth % 2 === 1;
-          V.ball(g, d.q, d.r, neg ? (dark ? 0x7da2d6 : 0x8aa1c6) : (dark ? 0xeaf2ff : 0xffffff), { opacity: neg ? 0.2 : 0.14, seg: 40 });
+          V.ball(g, d.q, d.r, neg ? (dark ? 0x7da2d6 : 0x8aa1c6) : (dark ? 0xeef2f7 : 0xffffff), { opacity: neg ? 0.2 : 0.14, seg: 40 });
           V.torus(g, d.q, d.r, 0.012, neg ? COL.blue : ink3Hex(), { normal: [0, 0, 1] });
         } else { const v = modal ? null : !!st.val[d.n]; V.card(g, [d.n], d.q, { size: 0.95, math: true, color: v === null ? inkC() : tfCol(v), border: v === null ? ink3() : tfCol(v) }); }
       }
@@ -281,7 +281,7 @@ scene({
     const pos = layoutTree(f, kidsF, { w: Math.min(8, Math.max(2.6, (subsF(f).length + 2) * 0.42)), dz: Math.min(0.95, 5 / Math.max(1, H)), plane: false });
     for (const q of pos.values()) q[2] += (H * Math.min(0.95, 5 / Math.max(1, H))) / 2;
     for (const [nd, q] of pos) {
-      const ht = heightF(nd), done = st.k > ht, v = done ? valOf(nd) : null, col = v === null ? (dark ? '#8aa1c6' : '#8a929c') : tfCol(v);
+      const ht = heightF(nd), done = st.k > ht, v = done ? valOf(nd) : null, col = v === null ? (dark ? '#9aa5b5' : '#8a929c') : tfCol(v);
       for (const k of kidsF(nd)) { const c = pos.get(k), dk = st.k > heightF(k), vk = dk ? valOf(k) : null; V.curve(g, [q, c], vk === null ? ink3Hex() : tfCol(vk), { r: vk === null ? 0.01 : 0.016, opacity: 0.9 }); }
       V.node(g, q, kidsF(nd).length ? 0.1 : 0.085, col, { glow: v !== null && st.k === ht + 1, glowR: 3.4 });
       V.card(g, [opSym(nd)], vadd(q, [0, 0, 0.16]), { size: kidsF(nd).length ? 0.95 : 0.85, center: [0.5, 0], math: true, color: col, border: col });
@@ -389,16 +389,16 @@ scene({
   camKey: (p) => p.circ + p.nand,
   d3(V, st, p, T) {
     const B = circGet(p), dark = isDark(), now = circEval(B, st.inp), old = st.old || now, shown = (id) => (B.nodes[id].lv <= st.wave ? now[id] : old[id]);
-    const on = dark ? 0xffb347 : 0xe0892b, off = dark ? 0x3a5f92 : 0x9aa49c;
+    const on = dark ? 0xffb347 : 0xe0892b, off = dark ? 0x4d5a6e : 0x9aa49c;
     if (V.setKey('cb' + CB.key + dark)) {
       const g = V.stat, W = B.depth * 1.45 + 2.2, Hh = Math.max(2.4, Math.max(...B.nodes.map((x) => Math.abs(x.q[1]))) * 2 + 1.4);
-      V.box(g, [0, 0, -0.04], [W + 0.6, Hh, 0.08], dark ? 0x0f2f57 : 0x2f6b4a, { opacity: 0.95, edges: dark ? 0x3a5f92 : 0x1d4a32 });
+      V.box(g, [0, 0, -0.04], [W + 0.6, Hh, 0.08], dark ? 0x2b3442 : 0x2f6b4a, { opacity: 0.95, edges: dark ? 0x4d5a6e : 0x1d4a32 });
       CIRC_M.wires = []; CIRC_M.gates = []; CIRC_M.ins = []; CIRC_M.outs = [];
       for (const nd of B.nodes) {
         nd.kids.forEach((k, s) => { const pts = wirePts(B.nodes[k].q, nd.q, s, nd.kids.length); CIRC_M.wires.push({ m: V.curve(g, pts, off, { r: 0.022 }), src: k, pts }); });
         if (nd.t === 'in') { const m = V.cyl(g, vadd(nd.q, [0, 0, -0.08]), vadd(nd.q, [0, 0, 0.2]), 0.2, off, { pick: 'in:' + nd.n }); CIRC_M.ins.push({ m, id: nd.id }); V.card(g, [nd.n], vadd(nd.q, [-0.45, 0, 0.25]), { size: 0.85, math: true }); }
         else if (nd.t === 'const') V.card(g, [nd.v ? '1' : '0'], nd.q, { size: 0.8 });
-        else { const G = GATE[nd.t] || ['?', '?', '#888']; const m = V.box(g, nd.q, [0.6, 0.5, 0.22], G[2], { pick: 'g:' + nd.id, edges: dark ? 0xeaf2ff : 0x18211b, edgeOp: 0.35 }); CIRC_M.gates.push({ m, id: nd.id }); V.flatText(g, G[1], vadd(nd.q, [0, 0, 0.115]), { w: 0.32, math: true, color: '#ffffff', fs: 80 }); V.card(g, [G[0]], vadd(nd.q, [0, 0.36, 0.2]), { size: 0.42, box: false, color: G[2] }); }
+        else { const G = GATE[nd.t] || ['?', '?', '#888']; const m = V.box(g, nd.q, [0.6, 0.5, 0.22], G[2], { pick: 'g:' + nd.id, edges: dark ? 0xeef2f7 : 0x18211b, edgeOp: 0.35 }); CIRC_M.gates.push({ m, id: nd.id }); V.flatText(g, G[1], vadd(nd.q, [0, 0, 0.115]), { w: 0.32, math: true, color: '#ffffff', fs: 80 }); V.card(g, [G[0]], vadd(nd.q, [0, 0.36, 0.2]), { size: 0.42, box: false, color: G[2] }); }
       }
       B.outIds.forEach(([n, id], i) => { const q = [B.depth * 0.725 + 1.0, (i - (B.outIds.length - 1) / 2) * 0.95, 0.25], src = B.nodes[id].q; CIRC_M.wires.push({ m: V.curve(g, [[src[0] + 0.3, src[1], 0.12], [q[0] - 0.4, src[1], 0.12], [q[0] - 0.4, q[1], 0.12], [q[0] - 0.18, q[1], 0.12]], off, { r: 0.022 }), src: id, pts: null }); const m = V.ball(g, q, 0.17, off, { shine: 90 }); CIRC_M.outs.push({ m, id, q }); V.card(g, [n], vadd(q, [0.45, 0, 0.1]), { size: 0.85, math: true }); });
     }
@@ -536,7 +536,7 @@ scene({
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn, path = new Set(); for (let c = st.cur; c >= 0; c = N[c].par) path.add(c);
     const big = N.length > 160, seg = [], segP = [], pts = { conflict: [], sat: [], open: [], path: [] };
     for (let i = 1; i < N.length; i++) { const a = pos.get(N[i].par), b = pos.get(i); (path.has(i) ? segP : seg).push(...a, ...b); }
-    if (big) { V.segs(g, seg, dark ? 0x8aa1c6 : 0x66726a, 0.55); V.segs(g, segP, dark ? 0xffcf5c : 0xc48400, 1); }
+    if (big) { V.segs(g, seg, dark ? 0x9aa5b5 : 0x66726a, 0.55); V.segs(g, segP, dark ? 0xffcf5c : 0xc48400, 1); }
     else for (let i = 1; i < N.length; i++) { const a = pos.get(N[i].par), b = pos.get(i), on = path.has(i); V.curve(g, [a, b], on ? (dark ? 0xffcf5c : 0xc48400) : N[i].lit > 0 ? COL.blue : COL.orange, { r: on ? 0.022 : 0.012, opacity: on ? 1 : 0.75 }); if (N.length <= 70) V.card(g, [litS(N[i].lit, satGet(p))], vscale(vadd(a, b), 0.5), { size: 0.5, math: true, box: false, color: N[i].lit > 0 ? COL.blue : COL.orange }); }
     N.forEach((nd, i) => { const q = pos.get(i), k = nd.s === 'conflict' ? 'conflict' : nd.s === 'sat' ? 'sat' : path.has(i) ? 'path' : 'open'; if (big) pts[k].push(q); else V.node(g, q, i === st.cur ? 0.12 : 0.075, k === 'conflict' ? COL.f : k === 'sat' ? COL.t : k === 'path' ? (dark ? '#ffcf5c' : '#c48400') : ink3(), { glow: k === 'sat' || i === st.cur }); });
     if (big) { V.points(g, pts.conflict, COL.f, 5); V.points(g, pts.sat, COL.t, 9); V.points(g, pts.open, ink3Hex(), 4); V.points(g, pts.path, dark ? 0xffcf5c : 0xc48400, 7); }

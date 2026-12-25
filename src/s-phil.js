@@ -50,7 +50,7 @@ scene({
     const S = lrStages(p), k = st.k, n = LIAR.length, pos = layoutCircle(n, 2.1, 0, Math.PI / 2), dz = 0.62, dark = isDark();
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn;
     for (let i = 0; i <= k; i++) {
-      const z = i * dz; V.disc(g, [0, 0, z - 0.02], 2.55, dark ? 0x123661 : 0xe9efe4, { opacity: i === k ? 0.35 : 0.1 });
+      const z = i * dz; V.disc(g, [0, 0, z - 0.02], 2.55, dark ? 0x2c3646 : 0xe9efe4, { opacity: i === k ? 0.35 : 0.1 });
       LIAR.forEach(([nm], j) => { const v = S[i][nm], q = [pos[j][0], pos[j][1], z]; V.ball(g, q, i === k ? 0.17 : 0.1, LV(v), { opacity: i === k ? 1 : 0.75 }); if (i > 0) V.curve(g, [[pos[j][0], pos[j][1], z - dz], q], LV(v), { r: 0.02, opacity: 0.7 }); });
     }
     const z = k * dz;
@@ -103,9 +103,9 @@ scene({
   d3(V, st, p, T) {
     const n = st.n, a = p.a, b = Math.max(p.b, a + 1), d = srDeg(n, a, b), dark = isDark(), sand = dark ? '#d9b26a' : '#c4954a';
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn;
-    V.disc(g, [0, 0, -0.01], 2.6, dark ? 0x123661 : 0xe9efe4, { opacity: 0.5 });
+    V.disc(g, [0, 0, -0.01], 2.6, dark ? 0x2c3646 : 0xe9efe4, { opacity: 0.5 });
     instBoxes(V, g, SR_PTS.slice(0, n).map((x, i) => ({ p: x.p, c: i % 7 === 0 ? (dark ? '#e8c784' : '#d7aa60') : sand })), [0.12, 0.12, 0.12], { sphere: true });
-    const gx = 2.55, H = 2.4; V.box(g, [gx, 0, H / 2], [0.32, 0.32, H], dark ? 0x23466f : 0xdde5d8, { opacity: 0.35, edges: ink3Hex(), edgeOp: 0.5 });
+    const gx = 2.55, H = 2.4; V.box(g, [gx, 0, H / 2], [0.32, 0.32, H], dark ? 0x364152 : 0xdde5d8, { opacity: 0.35, edges: ink3Hex(), edgeOp: 0.5 });
     const val = p.view === 'fuzzy' ? d : n >= b ? 1 : n < a ? 0 : 0.5, col = p.view === 'fuzzy' ? mvHex(d) : n >= b ? COL.t : n < a ? COL.f : COL.u;
     if (val > 0) V.box(g, [gx, 0, (val * H) / 2], [0.3, 0.3, Math.max(0.02, val * H)], col, { opacity: p.view === 'fuzzy' || n >= b || n < a ? 1 : 0.55 });
     V.torus(g, [gx, 0, (a / SR_N) * H], 0.24, 0.015, COL.f, { normal: [0, 0, 1] }); V.torus(g, [gx, 0, (b / SR_N) * H], 0.24, 0.015, COL.t, { normal: [0, 0, 1] });
@@ -175,7 +175,7 @@ scene({
     if (r.near) { const R = r.near.d + 0.02; V.surface(g, (u, v) => [R * Math.cos(u) * Math.cos(v), R * Math.sin(u) * Math.cos(v), R * Math.sin(v)], { u: [0, TAU], v: [-Math.PI / 2, Math.PI / 2], nu: 40, nv: 20, opacity: 0.12, color: r.val ? 0x2f9e57 : 0xd24a3c }); }
     V.node(g, [0, 0, 0], 0.16, gold, { glow: true, pick: 0 }); V.card(g, ['@'], [0, 0, 0.38], { size: 1.1, math: true, color: gold, border: gold });
     for (const w of CF_W.slice(1)) {
-      const a = cfHolds(r.A, w), c = a && cfHolds(r.C, w), col = !a ? (dark ? 0x4a6690 : 0xa9b6a6) : c ? COL.t : COL.f, near = r.near && Math.abs(w.d - r.near.d) < 1e-9;
+      const a = cfHolds(r.A, w), c = a && cfHolds(r.C, w), col = !a ? (dark ? 0x66738a : 0xa9b6a6) : c ? COL.t : COL.f, near = r.near && Math.abs(w.d - r.near.d) < 1e-9;
       V.node(g, w.pos, a ? 0.12 : 0.08, col, { pick: w.id, glow: near, ring: a ? COL.blue : undefined });
       if (a) V.curve(g, [[0, 0, 0], w.pos], col, { opacity: 0.25 });
     }
@@ -245,7 +245,7 @@ scene({
   d3(V, st, p, T) {
     const F = afGet(p), S = afCur(F, p, st), dark = isDark(), pos = layoutCircle(F.n, F.n <= 2 ? 1.2 : 1.9, 0, Math.PI / 2);
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn;
-    V.disc(g, [0, 0, -0.35], 2.9, dark ? 0x123661 : 0xe9efe4, { opacity: 0.45 });
+    V.disc(g, [0, 0, -0.35], 2.9, dark ? 0x2c3646 : 0xe9efe4, { opacity: 0.45 });
     for (const [a, b] of F.E) { const mutual = F.E.some((e) => e[0] === b && e[1] === a); V.arc(g, pos[a], pos[b], S !== null && (S >> a) & 1 ? COL.t : ink2Hex(), { lift: mutual ? 0.35 : 0.15, trim: 0.32, r: 0.018 }); }
     for (let i = 0; i < F.n; i++) { const lab = S === null ? 'undec' : afLab(F, S, i), col = lab === 'in' ? COL.t : lab === 'out' ? COL.f : COL.u, q = vadd(pos[i], [0, 0, lab === 'in' ? 0.35 : lab === 'out' ? -0.2 : 0]); V.node(g, q, 0.24, col, { pick: i, glow: lab === 'in', glowR: 2.6 }); V.card(g, F.P.lab ? [F.A[i], F.P.lab[F.A[i]]] : [F.A[i]], vadd(q, [0, 0, 0.45]), { size: 1.05, math: !F.P.lab, color: col, border: col, pick: i }); }
   },

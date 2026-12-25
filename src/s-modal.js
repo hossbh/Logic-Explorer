@@ -70,7 +70,7 @@ scene({
   d3(V, st, p, T) {
     const M = krModel(st), f = krF(p), s = evalK(f, M), n = st.n, dark = isDark(), pos = layoutCircle(n, n <= 1 ? 0 : n === 2 ? 1.2 : 1.9, 0).map((q, i) => [q[0], q[1], 0.25 * Math.sin(i * 2.1)]);
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn;
-    V.disc(g, [0, 0, -0.55], 2.8, dark ? 0x123661 : 0xe9efe4, { opacity: 0.5 });
+    V.disc(g, [0, 0, -0.55], 2.8, dark ? 0x2c3646 : 0xe9efe4, { opacity: 0.5 });
     for (const [i, j] of st.R) { if (i === j) V.loop(g, pos[i], 0.2, ink2Hex(), { dir: unit([pos[i][0] || 0.01, pos[i][1] || 0.01, 0.35]), r: 0.012, R: 0.17 }); else V.arc(g, pos[i], pos[j], ink2Hex(), { lift: 0.35, trim: 0.27, r: 0.014 }); }
     for (let w = 0; w < n; w++) {
       const q = pos[w], tv = (s >> w) & 1, col = tv ? COL.t : COL.f;
@@ -216,7 +216,7 @@ scene({
     for (let w = 0; w < N; w++) for (let i = 0; i < n; i++) { const v = w ^ (1 << i); if (v < w) continue; const on = cur.alive.has(w) && cur.alive.has(v); V.curve(g, [P(w), P(v)], KIDC[i], on ? { r: 0.02 } : { opacity: 0.18 }); }
     for (let w = 0; w < N; w++) {
       const al = cur.alive.has(w), q = P(w);
-      V.node(g, q, al ? 0.12 : 0.05, al ? (dark ? 0xeaf2ff : 0x445047) : dark ? 0x3a5f92 : 0xc9d4c3, { pick: w, opacity: al ? 1 : 0.5 });
+      V.node(g, q, al ? 0.12 : 0.05, al ? (dark ? 0xeef2f7 : 0x445047) : dark ? 0x4d5a6e : 0xc9d4c3, { pick: w, opacity: al ? 1 : 0.5 });
       if (al && n <= 4) V.card(g, [mdStr(w, n)], vadd(q, [0, 0, 0.22]), { size: 0.5, box: false, color: inkC(), font: V3F.mono(40) });
     }
     const qa = P(a); V.torus(g, qa, 0.22, 0.03, dark ? 0xffcf5c : 0xc48400, { normal: [0, 0, 1] }); V.glow(g, qa, 0.6, dark ? '#ffcf5c' : '#c48400');

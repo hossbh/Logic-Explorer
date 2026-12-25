@@ -58,14 +58,14 @@ scene({
       /* cube edges = entailment (Hasse diagram); faint where a vertex is hidden */
       const ks = Object.keys(SQ_V), E = [];
       for (const a of ks) for (const b of ks) { const va = SQ_V[a], vb = SQ_V[b]; if (va.reduce((s, x, i) => s + Math.abs(x - vb[i]), 0) === 1 && va.reduce((s, x) => s + x, 0) < vb.reduce((s, x) => s + x, 0)) E.push([a, b]); }
-      for (const [a, b] of E) { const vis = show.includes(a) && show.includes(b); V.curve(g, [sqPos(SQ_V[a]), sqPos(SQ_V[b])], dark ? 0x8aa1c6 : 0x66726a, { opacity: vis ? 0.55 : 0.12, dash: vis ? 0 : 0.05 }); }
-      if (p.view !== 'cube') { const hx = ['A', 'U', 'E', 'O', 'Y', 'I']; V.curve(g, [...hx, 'A'].filter((k) => show.includes(k)).map((k) => vadd(sqPos(SQ_V[k]), [0, 0, 0])), dark ? 0x3a5f92 : 0xc9d4c3, { opacity: 0.4 }); }
-      V.curve(g, [sqPos(SQ_V.bot), sqPos(SQ_V.top)], dark ? 0x8aa1c6 : 0x9eae98, { dash: 0.06, opacity: 0.5 });
+      for (const [a, b] of E) { const vis = show.includes(a) && show.includes(b); V.curve(g, [sqPos(SQ_V[a]), sqPos(SQ_V[b])], dark ? 0x9aa5b5 : 0x66726a, { opacity: vis ? 0.55 : 0.12, dash: vis ? 0 : 0.05 }); }
+      if (p.view !== 'cube') { const hx = ['A', 'U', 'E', 'O', 'Y', 'I']; V.curve(g, [...hx, 'A'].filter((k) => show.includes(k)).map((k) => vadd(sqPos(SQ_V[k]), [0, 0, 0])), dark ? 0x4d5a6e : 0xc9d4c3, { opacity: 0.4 }); }
+      V.curve(g, [sqPos(SQ_V.bot), sqPos(SQ_V.top)], dark ? 0x9aa5b5 : 0x9eae98, { dash: 0.06, opacity: 0.5 });
     }
     V.clear(V.dyn); const g = V.dyn;
     for (const k of Object.keys(SQ_V)) {
       const vis = show.includes(k), q = sqPos(SQ_V[k]), tv = t[k], col = tv ? COL.t : COL.f;
-      if (!vis) { V.ball(g, q, 0.05, dark ? 0x3a5f92 : 0xc9d4c3); continue; }
+      if (!vis) { V.ball(g, q, 0.05, dark ? 0x4d5a6e : 0xc9d4c3); continue; }
       V.node(g, q, 0.13, col, { glow: true, glowR: 2.6 });
       V.card(g, [L[k][0], L[k][1]], vadd(q, [0, 0, 0.2]), { size: 0.85, center: [0.5, 0], math: true, color: col, border: col });
     }
@@ -189,7 +189,7 @@ scene({
     if (st.k >= 2) apply(mood[1], pr2[0], pr2[1]);
     for (let r = 1; r < 8; r++) {
       const P = pts[r], e = empty.has(r);
-      V.points(g, P.filter((_, i) => i % (e ? 3 : 1) === 0), e ? (dark ? 0x3a5f92 : 0xc9d4c3) : SY_RCOL[r], e ? 1.6 : 2.4, { opacity: e ? 0.25 : 0.75 });
+      V.points(g, P.filter((_, i) => i % (e ? 3 : 1) === 0), e ? (dark ? 0x4d5a6e : 0xc9d4c3) : SY_RCOL[r], e ? 1.6 : 2.4, { opacity: e ? 0.25 : 0.75 });
     }
     marks.forEach((rs) => { const live = rs.filter((r) => !empty.has(r)); if (!live.length) return; const q = [0, 1, 2].map((k) => mean(live.map((r) => syCentroid(r)[k]))); V.node(g, q, 0.07, dark ? 0xffcf5c : 0xc48400, { glow: true }); V.card(g, [live.length > 1 ? 'X (on the line)' : 'X'], vadd(q, [0, 0, 0.12]), { size: 0.75, center: [0.5, 0], color: dark ? '#ffcf5c' : '#8a5d00' }); });
     if (st.k >= 3) {
