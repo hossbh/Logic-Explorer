@@ -102,7 +102,7 @@ scene({
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn;
     if (p.mode === 'pair') {
       const G = 8, s = 0.5, P = (m, n) => [(m - (G - 1) / 2) * s, (n - (G - 1) / 2) * s, 0];
-      for (let m = 0; m < G; m++) for (let n = 0; n < G; n++) { const v = ((m + n) * (m + n + 1)) / 2 + n; V.ball(g, P(m, n), v <= k ? 0.07 : 0.045, v <= k ? COL.blue : dark ? 0x4a6690 : 0xb9c4b4); }
+      for (let m = 0; m < G; m++) for (let n = 0; n < G; n++) { const v = ((m + n) * (m + n + 1)) / 2 + n; V.ball(g, P(m, n), v <= k ? 0.07 : 0.045, v <= k ? COL.blue : dark ? 0x66738a : 0xb9c4b4); }
       for (let i = 0; i < G; i++) { V.card(g, ['m = ' + i], vadd(P(i, -1), [0, -0.1, 0]), { size: 0.55, box: false, color: ink3() }); V.card(g, ['n = ' + i], vadd(P(-1, i), [-0.15, 0, 0]), { size: 0.55, box: false, color: ink3() }); }
       const path = range(k + 1).map((i) => { const [m, n] = pairInv(i); return vadd(P(m, n), [0, 0, 0.25 + i * dz]); });
       path.forEach((q, i) => { const [m, n] = pairInv(i); V.curve(g, [q, P(m, n)], COL.blue, { opacity: 0.22 }); });
@@ -113,7 +113,7 @@ scene({
       const pos = layoutTree(nodes[0], (x) => x.kids, { w: 7.5, dz: 0.95, plane: false }), D = Math.floor(Math.log2(N));
       for (const q of pos.values()) { q[2] = q[2] + D * 0.95; q[1] -= 0.4; }
       for (const nd of nodes) for (const c of nd.kids) V.curve(g, [pos.get(nd), pos.get(c)], ink3Hex(), { opacity: 0.5 });
-      nodes.forEach((nd) => { const [a, b] = cwQ(nd.i), on = nd.i - 1 <= k, q = pos.get(nd); V.node(g, q, nd.i - 1 === k ? 0.12 : 0.08, on ? COL.blue : dark ? 0x4a6690 : 0xb9c4b4, { glow: nd.i - 1 === k }); if (nd.i <= 31) V.card(g, [`${a}/${b}`], vadd(q, [0, 0, 0.24]), { size: nd.i <= 15 ? 0.8 : 0.62, math: true, color: on ? (nd.i - 1 === k ? gold : ink2()) : ink3(), border: nd.i - 1 === k ? gold : undefined, box: nd.i - 1 === k }); });
+      nodes.forEach((nd) => { const [a, b] = cwQ(nd.i), on = nd.i - 1 <= k, q = pos.get(nd); V.node(g, q, nd.i - 1 === k ? 0.12 : 0.08, on ? COL.blue : dark ? 0x66738a : 0xb9c4b4, { glow: nd.i - 1 === k }); if (nd.i <= 31) V.card(g, [`${a}/${b}`], vadd(q, [0, 0, 0.24]), { size: nd.i <= 15 ? 0.8 : 0.62, math: true, color: on ? (nd.i - 1 === k ? gold : ink2()) : ink3(), border: nd.i - 1 === k ? gold : undefined, box: nd.i - 1 === k }); });
       const path = range(k + 1).map((i) => pos.get(nodes[i])); if (path.length > 1) V.curve(g, path, gold, { r: 0.018, opacity: 0.85 });
     }
   },
@@ -236,10 +236,10 @@ scene({
   d3(V, st, p, T) {
     const t = gdToks(gdSrc(p)), n = t.length, k = Math.min(st.k, n), dark = isDark(), s = 0.36, X = (i) => (i - (n - 1) / 2) * s * 1.25;
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn, list = [], cls = (c) => (GD_VAR.includes(c) ? COL.purple : '0S+×='.includes(c) ? COL.blue : '()'.includes(c) ? COL.grey : COL.orange);
-    t.forEach((c, i) => { const h = gdCode(c), on = i < k; for (let j = 0; j < h; j++) list.push({ p: [X(i), 0, 0.06 + j * 0.1], c: on ? cls(c) : dark ? '#284a78' : '#d4ddd0' }); });
+    t.forEach((c, i) => { const h = gdCode(c), on = i < k; for (let j = 0; j < h; j++) list.push({ p: [X(i), 0, 0.06 + j * 0.1], c: on ? cls(c) : dark ? '#4d5a6e' : '#d4ddd0' }); });
     instBoxes(V, g, list, [s, s, 0.085]);
     t.forEach((c, i) => { const on = i < k, h = gdCode(c); V.card(g, [c], [X(i), 0, 0.06 + h * 0.1 + 0.25], { size: 1.1, math: true, color: on ? cls(c) : ink3(), border: on ? cls(c) : ink3(), opacity: on ? 1 : 0.6 }); V.card(g, [String(PRIMES[i])], [X(i), -0.4, -0.08], { size: 0.85, box: false, color: ink3() }); });
-    V.box(g, [0, 0, -0.02], [n * s * 1.25 + 0.4, s * 2.2, 0.03], dark ? 0x1d4377 : 0xd5dfcf, { opacity: 0.8 });
+    V.box(g, [0, 0, -0.02], [n * s * 1.25 + 0.4, s * 2.2, 0.03], dark ? 0x364152 : 0xd5dfcf, { opacity: 0.8 });
   },
   legend: () => `<span><i class="lg-dot" style="background:${COL.blue}"></i>arithmetic: 0 S + × =</span><span><i class="lg-dot" style="background:${COL.orange}"></i>logic: ¬ → ∀ ∃ ∧ ∨</span><span><i class="lg-dot" style="background:${COL.purple}"></i>variables</span><span>column height = the code (the prime’s exponent)</span>`,
   tiles(st, p) { const t = gdToks(gdSrc(p)), g = gdNum(t); return [{ l: 'Symbols', v: String(t.length), s: 'one prime each' }, { l: 'Digits', v: fmtInt(String(g).length), s: 'in the Gödel number' }, { l: 'Largest prime', v: String(PRIMES[t.length - 1]), s: `the ${t.length}th prime` }, { l: 'Unique', v: pill(true), s: 'unique factorisation' }]; },

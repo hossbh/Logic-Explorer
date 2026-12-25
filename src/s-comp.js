@@ -78,14 +78,14 @@ scene({
   d3(V, st, p, T) {
     const R = tmGet(p), k = Math.min(st.k, R.H.length - 1), n = R.H.length, dz = Math.min(0.3, 6.5 / n), cw = 0.3, x0 = (R.lo + R.hi) / 2, X = (x) => (x - x0) * cw, dark = isDark();
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn, list = [];
-    for (let t = 0; t <= k; t++) { const c = R.H[t]; for (const [x, s] of c.tape) list.push({ p: [X(x), 0, t * dz], c: s === '1' ? (t === k ? '#5aa0ff' : dark ? '#3d7dd8' : '#3d7dd8') : s === '0' ? (dark ? '#4a6690' : '#9aa79c') : COL.orange }); }
+    for (let t = 0; t <= k; t++) { const c = R.H[t]; for (const [x, s] of c.tape) list.push({ p: [X(x), 0, t * dz], c: s === '1' ? (t === k ? '#5aa0ff' : dark ? '#3d7dd8' : '#3d7dd8') : s === '0' ? (dark ? '#66738a' : '#9aa79c') : COL.orange }); }
     instBoxes(V, g, list, [cw * 0.86, cw * 0.86, Math.max(0.03, dz * 0.82)], { opacity: 1 });
     const path = R.H.slice(0, k + 1).map((c, t) => [X(c.h), -0.02, t * dz]);
     if (path.length > 1) V.curve(g, path, dark ? '#ffcf5c' : '#c48400', { r: Math.min(0.035, dz * 0.25) });
     const c = R.H[k], sc = TM_SC[Math.max(0, R.states.indexOf(c.s)) % 8];
     V.node(g, [X(c.h), 0, k * dz + Math.max(0.12, dz)], 0.11, c.s === 'H' ? COL.t : sc, { glow: true, glowR: 3 });
     V.card(g, [c.s === 'H' ? 'halt' : 'state ' + c.s], [X(c.h), 0, k * dz + Math.max(0.12, dz) + 0.38], { size: 0.85, color: c.s === 'H' ? COL.t : sc, border: c.s === 'H' ? COL.t : sc });
-    V.box(g, [X(x0), 0, -0.06], [(R.hi - R.lo + 3) * cw, cw * 1.6, 0.04], dark ? 0x1d4377 : 0xd5dfcf, { opacity: 0.8 });
+    V.box(g, [X(x0), 0, -0.06], [(R.hi - R.lo + 3) * cw, cw * 1.6, 0.04], dark ? 0x364152 : 0xd5dfcf, { opacity: 0.8 });
     V.card(g, ['t = 0'], [X(R.lo) - 0.8, 0, 0], { size: 0.9, box: false, color: ink3() }); if (k > 2) V.card(g, ['t = ' + k], [X(R.lo) - 0.8, 0, k * dz], { size: 0.9, box: false, color: ink3() });
   },
   legend: () => `<span><i class="lg-dot" style="background:#3d7dd8"></i>a 1 on the tape</span><span><i class="lg-sw" style="border-color:#c9a227"></i>the head’s path</span><span>one row per step, time upward</span>`,
@@ -142,7 +142,7 @@ scene({
   d3(V, st, p, T) {
     const D = DFA_PRE[p.pre], w = dfaIn(p), r = dfaRun(D, w), k = Math.min(st.k, w.length), n = D.S.length, pos = layoutCircle(n, n === 2 ? 1.3 : 1.7, 0, Math.PI / 2 + 0.3), dark = isDark(), dz = Math.min(0.55, 4.2 / Math.max(1, w.length));
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn;
-    V.disc(g, [0, 0, -0.02], 2.7, dark ? 0x123661 : 0xe9efe4, { opacity: 0.55 });
+    V.disc(g, [0, 0, -0.02], 2.7, dark ? 0x2c3646 : 0xe9efe4, { opacity: 0.55 });
     for (let s = 0; s < n; s++) for (const a of D.A) {
       const t = D.d(s, a), same = D.A.filter((b) => D.d(s, b) === t);
       if (same[0] !== a) continue; const lab = same.join(', ');
@@ -209,12 +209,12 @@ scene({
   d3(V, st, p, T0) {
     const D = DG[p.mode], T = dgTab(p.n, p.seed), n = p.n, k = st.k, s = 0.42, X = (j) => (j - (n - 1) / 2) * s, Y = (i) => ((n - 1) / 2 - i) * s, dark = isDark(), gold = dark ? '#ffcf5c' : '#c48400';
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn, list = [];
-    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = T[i][j], dg = i === j; list.push({ p: [X(j), Y(i), v ? 0.09 : 0.02], s: [1, 1, v ? 1 : 0.22], c: dg ? (v ? gold : dark ? '#7a6630' : '#e5d29a') : v ? (dark ? '#3d7dd8' : '#5b8fd9') : dark ? '#284a78' : '#cfd9ca' }); }
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = T[i][j], dg = i === j; list.push({ p: [X(j), Y(i), v ? 0.09 : 0.02], s: [1, 1, v ? 1 : 0.22], c: dg ? (v ? gold : dark ? '#7a6630' : '#e5d29a') : v ? (dark ? '#3d7dd8' : '#5b8fd9') : dark ? '#4d5a6e' : '#cfd9ca' }); }
     instBoxes(V, g, list, [s * 0.86, s * 0.86, 0.18]);
     const zN = 1.1, yN = Y(n) - 1.0;
     for (let j = 0; j < n; j++) {
       const v = 1 - T[j][j], on = j < k, q = [X(j), yN, zN];
-      V.box(g, q, [s * 0.86, s * 0.86, v ? 0.18 : 0.05], on ? (v ? COL.t : '#7fb795') : dark ? 0x2a4a74 : 0xd8e0d3, { opacity: on ? 1 : 0.35 });
+      V.box(g, q, [s * 0.86, s * 0.86, v ? 0.18 : 0.05], on ? (v ? COL.t : '#7fb795') : dark ? 0x4d5a6e : 0xd8e0d3, { opacity: on ? 1 : 0.35 });
       if (on) { V.curve(g, [vadd(q, [0, 0, -0.05]), [X(j), Y(j), 0.22]], COL.f, { r: 0.012, opacity: 0.85 }); if (j === k - 1) V.glow(g, [X(j), Y(j), 0.25], 0.5, COL.f); }
     }
     V.card(g, [D.newName + ' = the flipped diagonal'], [X(n - 1) + 0.4, yN, zN + 0.5], { size: 1, color: gold, border: gold, center: [0, 0.5] });

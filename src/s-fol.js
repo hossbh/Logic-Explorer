@@ -92,7 +92,7 @@ scene({
     const f = foFormula(p), S = foStruct(st), n = st.n, dark = isDark(), pos = layoutCircle(n, n <= 2 ? 1 : 1.9, 0), fv = [...freeVars(f)];
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn;
     const G = fv.length ? null : foGame(f, S), step = G ? G.steps[Math.min(st.g, G.steps.length - 1)] : null, last = G && st.g >= G.steps.length - 1;
-    V.disc(g, [0, 0, -0.32], 2.75, dark ? 0x123661 : 0xe9efe4, { opacity: 0.55 });
+    V.disc(g, [0, 0, -0.32], 2.75, dark ? 0x2c3646 : 0xe9efe4, { opacity: 0.55 });
     const atom = last ? step.f : null, hiE = atom && atom.t === 'pred' && atom.n === 'E' ? atom.args.map((a) => step.env[a.n]) : null;
     for (const [i, j] of st.E) {
       const on = hiE && hiE[0] === i && hiE[1] === j;
@@ -103,7 +103,7 @@ scene({
     const defd = fv.length ? new Set(range(n).filter((d) => evalFO(f, S, { [fv[0]]: d }))) : null;
     for (let i = 0; i < n; i++) {
       const q = pos[i], inP = st.P.includes(i), inQ = st.Q.includes(i);
-      V.node(g, q, 0.17, inP ? COL.blue : dark ? 0x8aa1c6 : 0x9aa49c, { pick: i, glow: defd && defd.has(i), glowR: 3 });
+      V.node(g, q, 0.17, inP ? COL.blue : dark ? 0x9aa5b5 : 0x9aa49c, { pick: i, glow: defd && defd.has(i), glowR: 3 });
       if (defd && defd.has(i)) V.glow(g, q, 0.55, COL.t, { opacity: 0.9 });
       if (inQ) V.torus(g, q, 0.27, 0.035, COL.orange, { normal: [0, 0, 1] });
       V.card(g, [String(i + 1)], vadd(q, vscale(unit([q[0], q[1], 0]), 0.42)), { size: 0.75, box: false, color: inkC(), font: V3F.ui(44, 700) });
@@ -197,7 +197,7 @@ scene({
     gapDraw(GA, GB, p.m, ya); gapDraw(GB, GA, p.n, yb);
     for (const [N, y, L] of [[p.m, ya, 'A'], [p.n, yb, 'B']]) {
       V.curve(g, [[X(0, N) - 0.4, y, 0], [X(N - 1, N) + 0.4, y, 0]], ink3Hex(), { opacity: 0.6 });
-      for (let i = 0; i < N; i++) V.node(g, [X(i, N), y, 0], 0.11, dark ? 0xb9cbe8 : 0x445047, { pick: L + ':' + i });
+      for (let i = 0; i < N; i++) V.node(g, [X(i, N), y, 0], 0.11, dark ? 0xc4ccd8 : 0x445047, { pick: L + ':' + i });
       V.card(g, [L === 'A' ? `A: ${p.m} elements` : `B: ${p.n} elements`], [X(0, N) - 0.9, y, 0], { size: 0.7, box: false, color: ink2() });
     }
     st.pairs.forEach(([a, b], i) => { const c = EF_PC[i % EF_PC.length], qa = [X(a, p.m), ya, 0], qb = [X(b, p.n), yb, 0]; V.torus(g, qa, 0.17 + 0.03 * i, 0.03, c, { normal: [0, 0, 1] }); V.torus(g, qb, 0.17 + 0.03 * i, 0.03, c, { normal: [0, 0, 1] }); V.arc(g, qa, qb, c, { lift: 0.7 + 0.15 * i, head: false, r: 0.014 }); });
@@ -258,7 +258,7 @@ scene({
   pick(st, p, id) { return false; },
   hover3(st, p, id) { if (typeof id !== 'string') return ''; if (id.startsWith('n:')) return `the standard number ${id.slice(2)}`; const q = +id.slice(2); return `a ℤ-block at position ${fmtN(q, 4)} in the dense line of blocks: its elements are b, b ± 1, b ± 2, … for some nonstandard b`; },
   d3(V, st, p, T) {
-    V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn, dark = isDark(), beadC = dark ? 0xb9cbe8 : 0x445047;
+    V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn, dark = isDark(), beadC = dark ? 0xc4ccd8 : 0x445047;
     for (let i = 0; i < 25; i++) { const x = -6 + i * 0.27; V.node(g, [x, 0, 0], 0.07 * (1 - i / 60), beadC, { pick: 'n:' + i }); if (i % 5 === 0) V.card(g, [String(i)], [x, -0.3, 0], { size: 0.55, box: false, color: ink2() }); }
     V.card(g, ['ℕ (standard numbers)'], [-3.8, 0.55, 0], { size: 0.7, box: false, color: inkC() });
     V.card(g, ['⋯'], [0.85, 0, 0], { size: 1.2, box: false, color: ink3() });

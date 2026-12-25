@@ -11,7 +11,7 @@ function ptreeDraw(V, g, root, o = {}) {
   let leaves = 0; const lf = (n) => { const k = kids(n); if (!k.length) leaves++; k.forEach(lf); }; lf(root);
   const dz = o.dz || 0.72, pos = layoutTree(root, kids, { w: o.w || Math.min(12, 1 + leaves * (o.leafW || 1.7)), dz, plane: false });
   for (const q of pos.values()) { q[2] = -q[2] - (H * dz) / 2; q[1] *= 0.8; }
-  const dark = isDark(), inkc = dark ? 0xb9cbe8 : 0x445047, barEnd = new Map();
+  const dark = isDark(), inkc = dark ? 0xc4ccd8 : 0x445047, barEnd = new Map();
   for (const [n, q] of pos) {
     const k = kids(n), col = n.col || inkC();
     if ((k.length || n.rule) && !n.ghost) {

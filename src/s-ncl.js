@@ -69,7 +69,7 @@ scene({
       const vs = L.vals, w = (S / vs.length) * 0.62;
       for (const a of vs) for (const b of ys || vs) {
         const v = val(a, b), h = Math.max(0.04, v * H), q = [X(a) * 0.8, ys ? 0 : X(b) * 0.8, h / 2];
-        V.box(g, q, [w, w, h], mvHex(v), { edges: dark ? 0xeaf2ff : 0x18211b, edgeOp: 0.35, pick: `${a},${b}` });
+        V.box(g, q, [w, w, h], mvHex(v), { edges: dark ? 0xeef2f7 : 0x18211b, edgeOp: 0.35, pick: `${a},${b}` });
         if (mvDes(L, v)) V.torus(g, [q[0], q[1], h + 0.02], w * 0.42, 0.035, dark ? 0xffcf5c : 0xc48400, { normal: [0, 0, 1] });
         V.card(g, [mvFmt(v)], [q[0], q[1], h + 0.28], { size: 0.85, math: true, color: mvHex(v), border: mvHex(v) });
       }
@@ -162,7 +162,7 @@ scene({
     const lay = {}; range(n).forEach((w) => (lay[dep[w]] = (lay[dep[w]] || []).concat(w)));
     const pos = range(n).map((w) => { const L = lay[dep[w]], i = L.indexOf(w); return [(i - (L.length - 1) / 2) * 2.1, (dep[w] % 2 ? 0.5 : -0.2) * (L.length > 1 ? 1 : 0), dep[w] * 1.45]; });
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn;
-    V.disc(g, [0, 0, -0.35], 2.6, dark ? 0x123661 : 0xe9efe4, { opacity: 0.45 });
+    V.disc(g, [0, 0, -0.35], 2.6, dark ? 0x2c3646 : 0xe9efe4, { opacity: 0.45 });
     for (const [a, b] of st.E) V.arc(g, pos[a], pos[b], ink2Hex(), { lift: 0.15, up: [0, -1, 0], trim: 0.3, r: 0.016 });
     for (let w = 0; w < n; w++) {
       const q = pos[w], tv = (s >> w) & 1, col = tv ? COL.t : COL.f;
@@ -231,7 +231,7 @@ scene({
     V.clear(V.stat); V.key = null; V.clear(V.dyn); const g = V.dyn;
     for (let c = 0; c < 16; c++) for (let i = 0; i < 4; i++) { if ((c >> i) & 1) continue; const d = c | (1 << i), on = S.has(c) && S.has(d); V.curve(g, [cnPos(c), cnPos(d)], on ? (dark ? 0x9fc2f5 : 0x3d7dd8) : ink3Hex(), on ? { r: 0.018 } : { opacity: 0.35 }); }
     for (let c = 0; c < 16; c++) {
-      const q = cnPos(c), on = S.has(c), inC = cls !== 'none' && cnPost(c)[cls], col = on ? COL.blue : dark ? 0x4a6690 : 0xb9c4b4;
+      const q = cnPos(c), on = S.has(c), inC = cls !== 'none' && cnPost(c)[cls], col = on ? COL.blue : dark ? 0x66738a : 0xb9c4b4;
       V.node(g, q, on ? 0.17 : 0.12, col, { pick: c, glow: on, glowR: 2.4, ring: G.includes(c) ? (dark ? 0xffcf5c : 0xc48400) : undefined, ringN: [0, 0, 1] });
       if (inC) V.ball(g, q, 0.3, COL.purple, { opacity: 0.22 });
       V.card(g, [CN[c][0]], vadd(q, [0, 0, 0.36]), { size: on ? 0.95 : 0.78, math: c !== 15 && c !== 0, color: on ? COL.blue : ink3(), border: on ? COL.blue : ink3(), opacity: on ? 1 : 0.75, pick: c });
