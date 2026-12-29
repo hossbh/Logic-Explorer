@@ -356,7 +356,7 @@ const XPL_CASES = {
   'tm-bb4': [
     'The four-state champion, with 107 steps and thirteen 1s.',
     'Proving the record means showing that every other 4-state machine either stops sooner or never stops. Brady eliminated almost all of them by computer and settled a few hundred stubborn ones by hand.',
-    'The next values show the growth: 47,176,870 steps for five states, while for six even a lower bound is too large to write out. A 745-state machine halts only if the axioms of set theory are inconsistent.',
+    'The next values show the growth: 47,176,870 steps for five states, while for six even a lower bound is too large to write out. A 745-state machine (2023; far smaller ones are known by now) halts only if the axioms of set theory are inconsistent.',
   ],
   'tm-inc': [
     'A machine that adds one to a binary number, using schoolbook carrying.',
@@ -461,7 +461,7 @@ const XPL_CASES = {
   'cf-wet': [
     'The same conditional with an extra condition: “if I had struck it and it had been wet”.',
     'Adding a condition removes the nearest worlds from consideration and forces a longer trip outward. In the nearest worlds that remain the match is wet, and it stays unlit.',
-    'Both conditionals are true or false together with no contradiction. That failure of monotonicity separates counterfactuals from strict implication, where strengthening is always allowed.',
+    'The first conditional can be true while this one is false, without contradiction. That failure of monotonicity separates counterfactuals from strict implication, where strengthening is always allowed.',
   ],
   'af-nixon': [
     'Nixon was a Quaker (typically pacifists) and a Republican (typically not). Two default rules, two opposite conclusions.',
