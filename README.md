@@ -32,7 +32,7 @@ It is the companion to the [Mathematical Spaces Explorer](https://github.com/hos
 | **Sets · arithmetic** | the cumulative hierarchy, countable infinities, ordinals and Goodstein’s theorem, Gödel numbering | the hereditarily finite sets V₀ ⊂ V₁ ⊂ … ⊂ V₅ (65,536 sets) as a cone through Ackermann’s coding; Cantor’s pairing and the Calkin–Wilf tree listing every fraction; ordinals below ε₀ on a spiral and Goodstein sequences in hereditary base notation, exact with BigInt; formulas of arithmetic encoded as prime-power skylines and decoded again |
 | **Philosophical** | truth and the liar, vagueness and the sorites, counterfactuals, abstract argumentation | nine self-referential sentences evaluated by Kripke’s fixed-point construction (stage by stage) and by revision sequences; a heap judged by degrees, supervaluation and epistemicism; Lewis’s spheres of similarity deciding counterfactuals; Dung’s frameworks with grounded, preferred and stable extensions (the Nixon diamond, reinstatement, odd cycles, your own) |
 
-The case library has 89 ready-made cases; 53 of them are guided experiments in the Learn section.
+The case library has 89 ready-made cases; 53 of them are guided experiments in the Learn section. Each case is explained in three short parts (what it is, why it happens, what to keep in mind), and each topic gives its mathematics and its assumptions.
 
 ## What you can do
 
@@ -50,7 +50,7 @@ Keyboard: <kbd>Space</kbd> play or pause · <kbd>→</kbd> one step · <kbd>R</k
 
 The Explorer is a single HTML file. Download `index.html` and open it in any modern browser with an internet connection (three.js and the fonts load from CDNs).
 
-The page is built from the parts in `src/`: run `node src/build.mjs` (Node 18 or later) to rebuild `index.html` after editing them.
+The page is built from the parts in `src/`: run `node src/build.mjs` (Node 18 or later) to rebuild `index.html` after editing them. The explanations are in `src/explain.js`.
 
 ## How it works
 

@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const R = (f) => readFileSync(join(here, f), 'utf8');
-const js = ['core.js', 'v3x.js', 'logic.js', 'ctl.js', 'cat.js', 's-term.js', 's-prop.js', 's-proof.js', 's-fol.js', 's-modal.js', 's-ncl.js', 's-comp.js', 's-sets.js', 's-phil.js', 'story.js', 'hist.js', 'tree.js', 'learn.js', 'boot.js']
+const js = ['core.js', 'v3x.js', 'logic.js', 'explain.js', 'ctl.js', 'cat.js', 's-term.js', 's-prop.js', 's-proof.js', 's-fol.js', 's-modal.js', 's-ncl.js', 's-comp.js', 's-sets.js', 's-phil.js', 'story.js', 'hist.js', 'tree.js', 'learn.js', 'boot.js']
   .filter((f) => existsSync(join(here, f)));
 const head = `<!doctype html>
 <html lang="en">
