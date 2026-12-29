@@ -50,7 +50,7 @@ Keyboard: <kbd>Space</kbd> play or pause · <kbd>→</kbd> one step · <kbd>R</k
 
 The Explorer is a single HTML file. Download `index.html` and open it in any modern browser with an internet connection (three.js and the fonts load from CDNs).
 
-The page is built from the parts in `src/`: run `node src/build.mjs` (Node 18 or later) to rebuild `index.html` after editing them. The explanations are in `src/explain.js`.
+The page is built from the parts in `src/`: run `node src/build.mjs` (Node 18 or later) to rebuild `index.html` after editing them. The explanations are in `src/explain.js`, and the sources shown under each case are in `src/refs.js`.
 
 ## How it works
 

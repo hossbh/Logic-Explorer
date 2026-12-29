@@ -124,9 +124,9 @@ const XPL_CASES = {
     'In CMOS a NAND takes 4 transistors, while an AND is a NAND plus an inverter. So “more gates” does not necessarily mean more silicon.',
   ],
   'sat-thr': [
-    'A random instance with 60 clauses on 14 variables (`α ≈ 4.3`), where about half of all large instances have a solution.',
+    'A random instance with 60 clauses on 14 variables (`α ≈ 4.3`), next to the point where large instances switch from solvable to unsolvable.',
     'Below the threshold solutions are plentiful and guesses succeed; well above it contradictions appear after few guesses. In between, long partial assignments look fine before they fail.',
-    'With 14 variables the transition is blurred, and the instance is easy for a computer. The sharp jump exists only as n → ∞, and industrial instances behave quite unlike random ones.',
+    'With 14 variables the transition is blurred and shifted: about three quarters of such instances still have a solution, and the half-way point is near `α ≈ 4.7`. All are easy for a computer. The sharp jump exists only as n → ∞, and industrial instances behave quite unlike random ones.',
   ],
   'sat-php': [
     '“Four pigeons in three holes, never two in one hole”, written as clauses. A child sees that this is impossible; the solver has to grind through the cases.',
@@ -211,7 +211,7 @@ const XPL_CASES = {
   'fo-def': [
     'A formula with a free variable x is not a claim but a query: which x satisfy it?',
     'Only the hub of the star has outgoing arrows, and one of them ends at a Q, so it is the only element selected.',
-    'This is how databases work: the core of SQL is first-order logic over finite structures (Codd’s theorem), and a query returns the set its formula defines.',
+    'This is how databases work: by Codd’s theorem relational algebra, the core of SQL, can ask exactly the first-order questions whose answer depends only on the data. Counting and reachability go beyond it.',
   ],
   'ef-78': [
     'Two rows of beads, 7 and 8 long, and three rounds. Can Spoiler show that they differ?',
@@ -281,7 +281,7 @@ const XPL_CASES = {
   'ct-oven': [
     'The textbook microwave oven: seven states recording whether the door is closed, start was pressed, heat is on, and there is an error.',
     'Pressing start with the door open leads to an error state. From there the oven can move between error states without ever heating, and that path is a counterexample.',
-    'The second formula, which excludes starts made in error, asks a fairer question. Many “bugs” found by model checking turn out to be badly stated requirements.',
+    'The second formula, which excludes starts made in error, asks a fairer question. A failed check can mean a badly stated requirement, not a faulty design.',
   ],
   'ct-safe': [
     'The safety property of the same protocol: at no reachable moment are both processes in the critical section.',
@@ -355,7 +355,7 @@ const XPL_CASES = {
   ],
   'tm-bb4': [
     'The four-state champion, with 107 steps and thirteen 1s.',
-    'Proving the record means showing that every other 4-state machine either stops sooner or never stops. Brady eliminated almost all of them by computer and settled a few hundred stubborn ones by hand.',
+    'Proving the record means showing that every other 4-state machine either stops sooner or never stops. Brady eliminated almost all of them by computer and settled the last 218 by hand.',
     'The next values show the growth: 47,176,870 steps for five states, while for six even a lower bound is too large to write out. A 745-state machine (2023; far smaller ones are known by now) halts only if the axioms of set theory are inconsistent.',
   ],
   'tm-inc': [
@@ -396,7 +396,7 @@ const XPL_CASES = {
   'hf-v4': [
     'All sixteen sets that can be built from the empty set in four steps. Nothing else is used: no numbers, no objects.',
     'V₃ has four members, and a member of V₄ is any subset of V₃, hence 2⁴ = 16. Numbers are sets here too: 0 = ∅ and n + 1 = n ∪ {n}, so 3 = {0, 1, 2}.',
-    'That coding of numbers is a convention (von Neumann’s). Zermelo used {…{∅}…} instead, and nothing in mathematics depends on the choice.',
+    'That coding of numbers is a convention (von Neumann’s). Zermelo used {…{∅}…} instead, and arithmetic does not depend on the choice, although von Neumann’s version extends more easily to infinite numbers.',
   ],
   'hf-v5': [
     'One step further: every subset of the sixteen sets of V₄, that is 2¹⁶ = 65,536 sets.',
@@ -558,7 +558,7 @@ const XPL_TOPICS = {
   ],
   'quantum': [
     'Propositions are subspaces: `A ∧ B = A ∩ B`, `A ∨ B = span(A ∪ B)`, `¬A = A^⊥`. The distributive law is replaced by the orthomodular law: if `A ≤ B` then `B = A ∨ (B ∧ A^⊥)`.',
-    'Real 3-D space stands in for a complex Hilbert space. Also, this lattice describes yes–no measurements; whether it is a logic to reason with is disputed, and most physicists reason classically about it.',
+    'Real 3-D space stands in for a complex Hilbert space. Also, this lattice describes yes–no measurements; whether it is a logic to reason with is disputed.',
   ],
   'turing': [
     'A machine is a finite table (state, symbol) → (write, move, next state). `S(n)` is the longest run, and `Σ(n)` the most 1s left, by an `n`-state machine that halts from a blank tape. Computing `S` would solve the halting problem, so `S` outgrows every computable function.',
@@ -569,7 +569,7 @@ const XPL_TOPICS = {
     'Memory is fixed before the input arrives. So no finite automaton can match brackets or recognise `0^n1^n`, since both need unbounded counting.',
   ],
   'diagonal': [
-    'Given a table `T(i, j)`, define `d(j) = opposite of T(j, j)`. Then `d` differs from row `i` in column `i`, so it is no row at all. Lawvere (1969) showed that Cantor, Russell, Gödel, Tarski and Turing are all instances of this one argument.',
+    'Given a table `T(i, j)`, define `d(j) = opposite of T(j, j)`. Then `d` differs from row `i` in column `i`, so it is no row at all. Lawvere (1969) showed that Cantor, Russell, Gödel and Tarski are all instances of this one argument; Yanofsky (2003) put Turing’s halting problem into the same scheme.',
     'The table must have a row for each column index, and “opposite” must have no fixed point. Allow a third value that is its own opposite and the argument stops, which is Kripke’s way out for the liar.',
   ],
   'hierarchy': [
